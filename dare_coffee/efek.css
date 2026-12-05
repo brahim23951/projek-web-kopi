@@ -1,0 +1,407 @@
+/* =========================================================
+   efek.css — Dare Coffee
+   Kumpulan efek visual ringan yang dipakai di seluruh halaman
+   (customer & admin) lewat 1 file ini, supaya konsisten dan
+   gampang di-maintain. Tidak mengubah warna/struktur desain
+   yang sudah ada -- hanya menambahkan animasi & interaksi.
+   ========================================================= */
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Fade-in halaman saat pertama dibuka ---------- */
+body {
+  animation: df-fade-page .5s ease both;
+}
+@keyframes df-fade-page {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Reveal saat elemen masuk viewport (scroll) ---------- */
+.df-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s cubic-bezier(.22,.9,.32,1), transform .6s cubic-bezier(.22,.9,.32,1);
+}
+.df-reveal.df-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Hover lift untuk kartu & kotak ---------- */
+.df-hover-lift {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.df-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(59,31,14,.16);
+}
+
+/* ---------- Tombol: efek tekan + ripple ---------- */
+.df-ripple-host {
+  position: relative;
+  overflow: hidden;
+  transition: transform .15s ease, filter .15s ease;
+}
+.df-ripple-host:active { transform: scale(.97); }
+
+.df-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  transform: scale(0);
+  animation: df-ripple-anim .55s ease-out;
+  pointer-events: none;
+}
+@keyframes df-ripple-anim {
+  to { transform: scale(2.6); opacity: 0; }
+}
+
+/* ---------- Badge / pill: sedikit "pop" saat baru berubah ---------- */
+.df-pop {
+  animation: df-pop-anim .35s ease;
+}
+@keyframes df-pop-anim {
+  0%   { transform: scale(.85); }
+  60%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Toast notifikasi ---------- */
+#df-toast-wrap {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.df-toast {
+  pointer-events: auto;
+  background: #3b1f0e;
+  color: #fff8ee;
+  font-family: 'Sora', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 22px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: df-toast-in .35s cubic-bezier(.22,.9,.32,1);
+  max-width: 90vw;
+}
+.df-toast.df-toast-out {
+  animation: df-toast-out .3s ease forwards;
+}
+@keyframes df-toast-in {
+  from { opacity: 0; transform: translateY(-16px) scale(.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes df-toast-out {
+  to { opacity: 0; transform: translateY(-12px) scale(.96); }
+}
+
+/* ---------- Dekorasi mengambang (biji kopi / uap) ---------- */
+#df-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.df-decor-item {
+  position: absolute;
+  bottom: -60px;
+  font-size: 22px;
+  opacity: .16;
+  animation-name: df-float-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  filter: grayscale(15%);
+}
+@keyframes df-float-up {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  8%   { opacity: .16; }
+  92%  { opacity: .16; }
+  100% { transform: translateY(-110vh) rotate(200deg); opacity: 0; }
+}
+
+/* Pastikan konten utama tetap di atas layer dekorasi */
+header, .page-container, .box, .container, main, form, footer, .hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   TAMBAHAN — animasi & hiasan ekstra
+   ========================================================= */
+
+/* ---------- Progress bar scroll di atas halaman ---------- */
+#df-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #c97b2a, #e8a44a);
+  z-index: 10000;
+  box-shadow: 0 0 10px rgba(201,123,42,.55);
+  transition: width .12s linear;
+}
+
+/* ---------- Blob gradient lembut (dekorasi hero) ---------- */
+.df-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: .5;
+  pointer-events: none;
+  z-index: 0;
+  animation: df-blob-float 9s ease-in-out infinite;
+}
+@keyframes df-blob-float {
+  0%, 100% { transform: translate(0,0) scale(1); }
+  50%      { transform: translate(20px,-24px) scale(1.1); }
+}
+
+/* ---------- Badge hero: denyut lembut ---------- */
+.hero-badge {
+  animation: df-badge-pulse 2.6s ease-in-out infinite;
+}
+@keyframes df-badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,164,74,.4); }
+  50%      { box-shadow: 0 0 0 9px rgba(232,164,74,0); }
+}
+
+/* ---------- Reveal kata demi kata pada judul hero ---------- */
+.df-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: df-word-in .6s cubic-bezier(.22,.9,.32,1) forwards;
+}
+@keyframes df-word-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Shimmer / kilau untuk badge & label penting ---------- */
+.df-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.df-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -150%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.6), transparent);
+  animation: df-shimmer-move 2.6s ease-in-out infinite;
+}
+@keyframes df-shimmer-move {
+  0%   { left: -150%; }
+  55%  { left: 130%; }
+  100% { left: 130%; }
+}
+
+/* Sapuan kilau tipis di banner promo */
+.promo-banner {
+  position: relative;
+  overflow: hidden;
+}
+.promo-banner::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -60%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.16), transparent);
+  animation: df-shimmer-move 3.4s ease-in-out infinite;
+  animation-delay: .8s;
+}
+
+/* ---------- Tilt 3D halus (gambar hero, dsb) ---------- */
+.df-tilt {
+  transition: transform .18s ease;
+  will-change: transform;
+}
+
+/* Angka hero-stat: rapi saat count-up */
+.hero-stat strong { font-variant-numeric: tabular-nums; }
+
+/* =========================================================
+   TAMPILAN MOBILE — hamburger menu
+   ========================================================= */
+.df-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 60;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.df-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--brown, #3b1f0e);
+  border-radius: 2px;
+  transition: transform .3s ease, opacity .3s ease;
+}
+.df-hamburger.df-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.df-hamburger.df-active span:nth-child(2) { opacity: 0; }
+.df-hamburger.df-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 760px) {
+  .df-hamburger { display: flex; }
+
+  header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white, #fff);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 16px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    box-shadow: 0 16px 32px rgba(59,31,14,.18);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    transition: max-height .35s ease, opacity .25s ease, padding .35s ease;
+  }
+  header nav.df-nav-open {
+    max-height: 70vh;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 12px 16px 20px;
+    overflow-y: auto;
+  }
+  header nav a,
+  header nav .btn-nav,
+  header nav .btn-cart,
+  header nav .greeting {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+  }
+  header nav .greeting { padding: 10px 4px; }
+  body.df-noscroll { overflow: hidden; }
+}
+
+/* =========================================================
+   EFEK TAMBAHAN — gambar, tombol, form, navigasi
+   ========================================================= */
+
+/* ---------- Gambar: fade + blur-up saat dimuat ---------- */
+.df-img-fade {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(1.02);
+  transition: opacity .55s ease, filter .6s ease, transform .6s ease;
+}
+.df-img-fade.df-img-loaded {
+  opacity: 1;
+  filter: blur(0);
+  transform: scale(1);
+}
+
+/* ---------- Tombol kembali ke atas ---------- */
+#df-top-btn {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 98;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: none;
+  background: var(--white, #fff);
+  color: var(--caramel, #c97b2a);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 26px rgba(59,31,14,.20);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(16px) scale(.8);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease, background .2s ease, color .2s ease;
+}
+#df-top-btn.df-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+#df-top-btn:hover { background: var(--caramel, #c97b2a); color: #fff; transform: translateY(-3px) scale(1.05); }
+
+/* ---------- Glow lembut di tombol utama saat hover ---------- */
+.df-glow-host { position: relative; isolation: isolate; }
+.df-glow-host::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(232,164,74,0), rgba(232,164,74,.6), rgba(232,164,74,0));
+  opacity: 0;
+  transition: opacity .3s ease;
+  z-index: -1;
+  filter: blur(9px);
+}
+.df-glow-host:hover::before { opacity: 1; }
+
+/* ---------- Fokus input lebih hidup ---------- */
+input, select, textarea {
+  transition: box-shadow .2s ease, border-color .2s ease, transform .15s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(201,123,42,.16);
+}
+
+/* ---------- Bump ikon keranjang saat item ditambahkan ---------- */
+.df-cart-bump { animation: df-cart-bump-anim .5s ease; }
+@keyframes df-cart-bump-anim {
+  0%   { transform: scale(1) rotate(0); }
+  30%  { transform: scale(1.25) rotate(-8deg); }
+  55%  { transform: scale(.94) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* ---------- Transisi halus perpindahan halaman ---------- */
+body.df-leaving { animation: df-fade-leave .22s ease forwards; }
+@keyframes df-fade-leave { to { opacity: 0; } }
+
+/* ---------- Hormati preferensi pengguna yang tidak suka animasi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .df-reveal, .df-hover-lift, .df-toast, .df-decor-item,
+  .df-blob, .hero-badge, .df-word, .df-shimmer::after,
+  .promo-banner::before, .df-tilt, .df-hamburger span, header nav,
+  .df-img-fade, #df-top-btn, .df-glow-host::before, .df-cart-bump,
+  body.df-leaving {
+    animation: none !important;
+    transition: none !important;
+  }
+  .df-word { opacity: 1 !important; transform: none !important; }
+  .df-img-fade { opacity: 1 !important; filter: none !important; transform: none !important; }
+  #df-progress { transition: none !important; }
+}
